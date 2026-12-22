@@ -38,3 +38,19 @@ for (const slug of await readdir(SRC)) {
   }
 }
 console.log(`decode-assets: ${count} imágenes en public/assets`);
+
+// Fuentes auto-hospedadas: se guardan como base64 en src/app/fonts/*.woff2.b64
+// (el repo solo sube texto) y se decodifican aquí, antes de `next build`,
+// para que next/font/local no dependa de red a Google Fonts en el build.
+const FONT_DIR = path.join(root, "src", "app", "fonts");
+let fonts = 0;
+for (const file of await readdir(FONT_DIR)) {
+  if (!file.endsWith(".woff2.b64")) continue;
+  const text = (await readFile(path.join(FONT_DIR, file), "utf8")).trim();
+  await writeFile(
+    path.join(FONT_DIR, file.replace(/\.b64$/, "")),
+    Buffer.from(text, "base64"),
+  );
+  fonts += 1;
+}
+console.log(`decode-assets: ${fonts} fuentes en src/app/fonts`);

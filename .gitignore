@@ -29,3 +29,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# fuentes generadas en prebuild (se decodifican de src/app/fonts/*.woff2.b64)
+/src/app/fonts/*.woff2

@@ -1,18 +1,28 @@
 import type { Metadata } from "next";
-import { Manrope, Sora } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 // Tipografías de las demos originales de Muse (antes de Vercel):
-// Sora para títulos, Manrope para texto.
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+// Sora para títulos, Manrope para texto. Auto-hospedadas (woff2 variable,
+// subsets latin y latin-ext) para que el build no dependa de red a
+// Google Fonts: next/font/google fallaba en el preview de Vercel.
+// Los .woff2 se decodifican en prebuild desde *.woff2.b64
+// (scripts/decode-assets.mjs).
+const manrope = localFont({
+  src: [
+    { path: "./fonts/manrope-latin.woff2", weight: "500 800" },
+    { path: "./fonts/manrope-latin-ext.woff2", weight: "500 800" },
+  ],
   variable: "--font-manrope",
+  display: "swap",
 });
-const sora = Sora({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
+const sora = localFont({
+  src: [
+    { path: "./fonts/sora-latin.woff2", weight: "600 800" },
+    { path: "./fonts/sora-latin-ext.woff2", weight: "600 800" },
+  ],
   variable: "--font-sora",
+  display: "swap",
 });
 
 export const metadata: Metadata = {

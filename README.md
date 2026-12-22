@@ -1,12 +1,13 @@
 # Showcase — negocios sin web (piloto Coyoacán / Taxqueña)
 
-Sitio pequeño en Next.js (App Router) con una página demo por cada uno de los
-10 negocios de la primera tanda del piloto. Rutas limpias tipo
-`/demo/veterinaria-fara`, más una página principal que lista las 10 demos.
+Sitio pequeño en Next.js (App Router) con una página demo por negocio del
+piloto: 10 de la primera tanda (3 dic 2026) y 15 de la segunda, en Coyoacán
+(22 dic 2026). Rutas limpias tipo
+`/demo/veterinaria-fara`, más una portada genérica que no lista las demos.
 
 ## Qué contiene
 
-- `/` — lista de las 10 demos con nombre, giro, dirección y calificación.
+- `/` — portada sin lista de demos: cada muestra se comparte solo por su enlace directo.
 - `/demo/veterinaria-fara`
 - `/demo/clinica-dental-avante`
 - `/demo/pets-home`
@@ -17,6 +18,24 @@ Sitio pequeño en Next.js (App Router) con una página demo por cada uno de los
 - `/demo/dental-clinic`
 - `/demo/dente`
 - `/demo/brackets-dentales`
+
+Tanda 2 (Coyoacán, datos de Google Maps al 22 dic 2026):
+
+- `/demo/clinica-para-mascotas-svi`
+- `/demo/hospital-veterinario-del-sur`
+- `/demo/mikan`
+- `/demo/cecuvet`
+- `/demo/capital-vet-center`
+- `/demo/zoolandia`
+- `/demo/bicu`
+- `/demo/campestre-veterinaria`
+- `/demo/rocapek`
+- `/demo/edental`
+- `/demo/mas-sonrisas`
+- `/demo/godent`
+- `/demo/odint`
+- `/demo/orquidea`
+- `/demo/origin-dental`
 
 Cada demo incluye: header con el nombre, hero con botones de WhatsApp (wa.me
 con el teléfono real) y Google Maps (coordenadas reales), indicador de
@@ -84,10 +103,16 @@ agrega el dominio y sigue las instrucciones de DNS.
 1. Agrega el negocio a `BUSINESSES` en `src/lib/businesses.ts` (slug, datos
    reales del CSV, horarios en minutos desde medianoche).
 2. `npm run build` para verificar que la ruta nueva se genera.
-3. La página principal lo lista automáticamente.
+3. La portada no lista las demos; comparte el enlace `/demo/<slug>` directo.
 
 ## Estado
 
 Proyecto listo para desplegar. No se ha desplegado nada ni se ha publicado
 ningún enlace. Las demos en artefactos de Muse siguen siendo la versión
 compartida con los negocios hasta que este showcase se despliegue.
+
+## Privacidad de las muestras
+
+- La portada no lista las demos, para que un negocio no vea las de otros.
+- Todas las páginas llevan `noindex, nofollow` (meta robots y cabecera
+  `X-Robots-Tag`) y `robots.txt` bloquea todo, para que no salgan en buscadores.

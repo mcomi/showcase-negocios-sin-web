@@ -17,6 +17,7 @@ export function formatTime(minutes: number): string {
 }
 
 export function formatInterval(iv: Interval): string {
+  if (iv.open === 0 && iv.close >= 1440) return "Abierto 24 horas";
   return `${formatTime(iv.open)} – ${formatTime(iv.close)}`;
 }
 
@@ -92,6 +93,7 @@ export function getOpenStatus(hours: WeekHours | null, now: NowInCdmx): OpenStat
 
 export function openStatusText(status: OpenStatus): string {
   if (status.state === "open") {
+    if (status.closesAt >= 1440) return "Abierto ahora · Abierto 24 horas hoy";
     return `Abierto ahora · Cierra a las ${formatTime(status.closesAt)}`;
   }
   if (status.state === "closed") {

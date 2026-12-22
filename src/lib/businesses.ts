@@ -707,6 +707,32 @@ export function mapsUrl(b: Business): string {
   return `https://www.google.com/maps/search/?api=1&query=${b.lat},${b.lng}`;
 }
 
+/** Foto de portada por giro: Unsplash, uso libre bajo la Unsplash License. */
+export const HERO_PHOTOS: Record<Category, { src: string; alt: string; credit: string }> = {
+  veterinaria: {
+    src: "https://images.unsplash.com/photo-1770836037793-95bdbf190f71?auto=format&fit=crop&w=1200&q=70",
+    alt: "Veterinaria revisando a un perro en consulta",
+    credit: "Foto: Alexander Mass / Unsplash",
+  },
+  dentista: {
+    src: "https://images.unsplash.com/photo-1681939282781-341ac4f61996?auto=format&fit=crop&w=1200&q=70",
+    alt: "Dentista revisando los dientes de una paciente",
+    credit: "Foto: SoyBreno / Unsplash",
+  },
+};
+
+/** Titular de la portada: parte normal, parte resaltada y cierre. */
+export function heroHeadline(category: Category): [string, string, string] {
+  return category === "veterinaria"
+    ? ["Tu mascota, ", "atendida con cariño", " cerca de casa"]
+    : ["Tu sonrisa, ", "en buenas manos", " cerca de casa"];
+}
+
+/** Calle y número (primer tramo de la dirección). */
+export function shortAddress(b: Business): string {
+  return b.address.split(",")[0].trim();
+}
+
 export function categoryLabel(category: Category): string {
   return category === "veterinaria" ? "Veterinaria" : "Clínica dental";
 }

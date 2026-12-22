@@ -103,3 +103,53 @@ export function openStatusText(status: OpenStatus): string {
   }
   return "Horarios no publicados";
 }
+
+/** Minutos desde medianoche -> "9:00" / "19:30" (24 h, como en la muestra). */
+export function formatTime24(minutes: number): string {
+  const h = Math.floor(minutes / 60) % 24;
+  const m = minutes % 60;
+  return `${h}:${String(m).padStart(2, "0")}`;
+}
+
+function intervalsKey(intervals: Interval[]): string {
+  return intervals.map((iv) => `${iv.open}-${iv.close}`).join(",");
+}
+
+function intervalsText24(intervals: Interval[]): string {
+  if (intervals.length === 0) return "cerrado";
+  return intervals
+    .map((iv) =>
+      iv.open === 0 && iv.close >= 1440
+        ? "abierto 24 horas"
+        : `de ${formatTime24(iv.open)} a ${formatTime24(iv.close)}`,
+    )
+    .join(" y ");
+}
+
+/** Resumen corto: "Lunes a sábado de 11:00 a 19:30. Domingo cerrado." */
+export function summarizeHours(hours: WeekHours | null): string {
+  if (hours === null) return "Horarios no publicados en Google. Consúltalos por WhatsApp.";
+  const groups: { from: DayKey; to: DayKey; key: string; intervals: Interval[] }[] = [];
+  for (const day of DAY_ORDER) {
+    const intervals = hours[day] ?? [];
+    const key = intervalsKey(intervals);
+    const last = groups[groups.length - 1];
+    if (last && last.key === key) {
+      last.to = day;
+    } else {
+      groups.push({ from: day, to: day, key, intervals });
+    }
+  }
+  const sentences = groups.map((g) => {
+    const from = DAY_LABELS[g.from];
+    const days =
+      g.from === g.to
+        ? from
+        : DAY_ORDER.indexOf(g.to) - DAY_ORDER.indexOf(g.from) === 1
+          ? `${from} y ${DAY_LABELS[g.to].toLowerCase()}`
+          : `${from} a ${DAY_LABELS[g.to].toLowerCase()}`;
+    return `${days} ${intervalsText24(g.intervals)}.`;
+  });
+  if (groups.length === 1) return `Todos los días ${intervalsText24(groups[0].intervals)}.`;
+  return sentences.join(" ");
+}

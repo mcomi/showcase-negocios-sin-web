@@ -1,12 +1,13 @@
 # Showcase — negocios sin web (piloto Coyoacán / Taxqueña)
 
-Sitio pequeño en Next.js (App Router) con una página demo por cada uno de los
-10 negocios de la primera tanda del piloto. Rutas limpias tipo
+Sitio pequeño en Next.js (App Router) con una página demo por negocio del
+piloto: 10 de la primera tanda (3 dic 2026) y 15 de la segunda, en Coyoacán
+(22 dic 2026). Rutas limpias tipo
 `/demo/veterinaria-fara`, más una página principal que lista las 10 demos.
 
 ## Qué contiene
 
-- `/` — lista de las 10 demos con nombre, giro, dirección y calificación.
+- `/` — lista de todas las demos con nombre, giro, dirección y calificación.
 - `/demo/veterinaria-fara`
 - `/demo/clinica-dental-avante`
 - `/demo/pets-home`
@@ -17,6 +18,24 @@ Sitio pequeño en Next.js (App Router) con una página demo por cada uno de los
 - `/demo/dental-clinic`
 - `/demo/dente`
 - `/demo/brackets-dentales`
+
+Tanda 2 (Coyoacán, datos de Google Maps al 22 dic 2026):
+
+- `/demo/clinica-para-mascotas-svi`
+- `/demo/hospital-veterinario-del-sur`
+- `/demo/mikan`
+- `/demo/cecuvet`
+- `/demo/capital-vet-center`
+- `/demo/zoolandia`
+- `/demo/bicu`
+- `/demo/campestre-veterinaria`
+- `/demo/rocapek`
+- `/demo/edental`
+- `/demo/mas-sonrisas`
+- `/demo/godent`
+- `/demo/odint`
+- `/demo/orquidea`
+- `/demo/origin-dental`
 
 Cada demo incluye: header con el nombre, hero con botones de WhatsApp (wa.me
 con el teléfono real) y Google Maps (coordenadas reales), indicador de

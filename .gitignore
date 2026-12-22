@@ -8,6 +8,9 @@
 # production
 /build
 
+# imágenes generadas en prebuild (se decodifican de public/assets-b64)
+/public/assets/
+
 # misc
 .DS_Store
 *.pem
@@ -26,3 +29,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# fuentes generadas en prebuild (se decodifican de src/app/fonts/*.woff2.b64)
+/src/app/fonts/*.woff2

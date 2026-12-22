@@ -8,6 +8,9 @@
 # production
 /build
 
+# imágenes generadas en prebuild (se decodifican de public/assets-b64)
+/public/assets/
+
 # misc
 .DS_Store
 *.pem

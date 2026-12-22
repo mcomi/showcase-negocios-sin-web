@@ -1,19 +1,25 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Manrope, Sora } from "next/font/google";
 import "./globals.css";
 
-const sans = Plus_Jakarta_Sans({
+// Tipografías de las demos originales de Muse (antes de Vercel):
+// Sora para títulos, Manrope para texto.
+const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-sans",
-  display: "swap",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-manrope",
+});
+const sora = Sora({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-sora",
 });
 
 export const metadata: Metadata = {
   title: "Muestras de páginas web para negocios locales",
   description:
     "Ejemplos de cómo se vería la página web de veterinarias y dentistas de Coyoacán y alrededores: servicios, horarios, ubicación y citas por WhatsApp.",
-  // Páginas de muestra privadas: fuera de buscadores.
+  // Las muestras se comparten solo por enlace directo, fuera de buscadores.
   robots: { index: false, follow: false },
 };
 
@@ -23,7 +29,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es-MX" className={sans.variable}>
+    <html lang="es-MX" className={`${manrope.variable} ${sora.variable}`}>
       <body>{children}</body>
     </html>
   );
